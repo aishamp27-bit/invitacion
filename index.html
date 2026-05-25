@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invitación Stranger Things</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body { font-family: 'DM Sans', sans-serif; }
+
+    .stranger-title {
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      text-shadow: 0 0 10px #ff1744, 0 0 30px #ff1744, 0 0 60px #b71c1c, 0 0 100px #b71c1c;
+      animation: flicker 3s infinite, titleFade 2s ease-in-out infinite;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .letter {
+      animation: expandLetter 0.8s ease-out forwards;
+      opacity: 0;
+      transform: scale(0);
+    }
+    
+    @keyframes titleFade {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    @keyframes expandLetter {
+      0% { 
+        opacity: 0;
+        transform: scale(0);
+      }
+      50% {
+        opacity: 1;
+      }
+      100% { 
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes flicker {
+      0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+      20%, 24%, 55% { opacity: 0.6; }
+    }
+
+    .overlay {
+      background: linear-gradient(to bottom, rgba(0,0,0,0.7), rgba(10,0,0,0.95));
+    }
+
+    .glow-btn {
+      box-shadow: 0 0 15px rgba(255,23,68,0.5), 0 0 30px rgba(255,23,68,0.3);
+      transition: box-shadow 0.3s, transform 0.2s;
+    }
+    .glow-btn:hover {
+      box-shadow: 0 0 25px rgba(255,23,68,0.8), 0 0 50px rgba(255,23,68,0.5);
+      transform: scale(1.03);
+    }
+
+    /* Floating particles */
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(255,205,210,0.4);
+      border-radius: 50%;
+      animation: floatUp linear infinite;
+      pointer-events: none;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 0.6; }
+      100% { transform: translateY(-100vh) scale(0.3); opacity: 0; }
+    }
+
+    /* Christmas lights */
+    .lights-row {
+      display: flex;
+      justify-content: space-around;
+      padding: 0 1rem;
+    }
+    .light-bulb {
+      width: 10px;
+      height: 14px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      animation: blink 2s infinite;
+      box-shadow: 0 0 10px currentColor, 0 0 20px currentColor, 0 0 30px currentColor;
+    }
+    .light-bulb::before {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 4px;
+      background: #333;
+      border-radius: 2px;
+      margin: 0 auto;
+      transform: translateY(-3px);
+    }
+    @keyframes blink {
+      0%, 40%, 100% { opacity: 1; }
+      20% { opacity: 0.2; }
+    }
+    .light-bulb:nth-child(2n) { animation-delay: 0.5s; }
+    .light-bulb:nth-child(3n) { animation-delay: 1s; }
+    .light-bulb:nth-child(5n) { animation-delay: 1.5s; }
+
+    /* Entrance animations */
+    .fade-in {
+      animation: fadeSlideUp 0.8s ease forwards;
+      opacity: 0;
+    }
+    .fade-in:nth-child(2) { animation-delay: 0.2s; }
+    .fade-in:nth-child(3) { animation-delay: 0.4s; }
+    .fade-in:nth-child(4) { animation-delay: 0.6s; }
+    @keyframes fadeSlideUp {
+      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(20px); }
+    }
+
+    .age-badge {
+      text-shadow: 0 0 8px #ff1744, 0 0 20px #ff1744;
+      animation: pulse-glow 2s ease-in-out infinite;
+    }
+    @keyframes pulse-glow {
+      0%, 100% { text-shadow: 0 0 8px #ff1744, 0 0 20px #ff1744; }
+      50% { text-shadow: 0 0 15px #ff1744, 0 0 40px #ff1744, 0 0 60px #b71c1c; }
+    }
+
+    .wire {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #333;
+    }
+
+    /* Lightning bolts */
+    .lightning-container {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 15;
+      overflow: hidden;
+    }
+
+    .lightning {
+      position: absolute;
+      width: 4px;
+      background: linear-gradient(to bottom, #ffffff, #00e5ff, transparent);
+      animation: strike linear forwards;
+      filter: drop-shadow(0 0 10px #00e5ff) drop-shadow(0 0 20px #ffffff);
+    }
+
+    @keyframes strike {
+      0% {
+        height: 0;
+        opacity: 1;
+      }
+      5% {
+        height: 100%;
+        opacity: 1;
+      }
+      10% {
+        opacity: 0.5;
+      }
+      100% {
+        opacity: 0;
+      }
+    }
+
+    /* Fog effect */
+    .fog-layer {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, 
+        rgba(0, 0, 0, 0) 0%,
+        rgba(30, 20, 40, 0.15) 25%,
+        rgba(20, 10, 30, 0.25) 50%,
+        rgba(10, 0, 20, 0.35) 100%);
+      animation: fogDrift 8s ease-in-out infinite;
+      z-index: 16;
+      pointer-events: none;
+    }
+
+    @keyframes fogDrift {
+      0%, 100% { 
+        opacity: 0.6;
+        transform: translateY(0px);
+      }
+      50% { 
+        opacity: 0.9;
+        transform: translateY(-20px);
+      }
+    }
+
+    .fog-layer:nth-child(2) {
+      animation: fogDrift 6s ease-in-out infinite;
+      animation-delay: 0.5s;
+      background: linear-gradient(180deg, 
+        rgba(0, 0, 0, 0) 0%,
+        rgba(40, 30, 50, 0.1) 25%,
+        rgba(30, 20, 40, 0.2) 50%,
+        rgba(20, 10, 30, 0.3) 100%);
+    }
+  </style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/resizing_sdk.js" type="text/javascript"></script>
+ </head>
+ <body data-template-id="__page-root" class="min-h-screen flex items-center justify-center relative overflow-hidden" style="background: rgb(10, 0, 0);">
+  <img data-template-id="bg-image" class="canva-image absolute inset-0 w-full h-full object-cover" loading="lazy" src="canva://MAHCQNbtJFQ/1" alt="Demogorgon Flower Head">
+  <div class="overlay absolute inset-0"></div><!-- Lightning container -->
+  <div id="lightning-container" class="lightning-container"></div><!-- Fog layers -->
+  <div class="fog-layer"></div>
+  <div class="fog-layer"></div><!-- Floating particles -->
+  <div id="particles" class="absolute inset-0 pointer-events-none z-10"></div><!-- Christmas lights at top -->
+  <div class="absolute top-0 left-0 right-0 z-20">
+   <div class="wire"></div>
+   <div class="lights-row mt-1">
+    <span class="light-bulb" style="color:#ff1744"></span> <span class="light-bulb" style="color:#ffeb3b"></span> <span class="light-bulb" style="color:#4caf50"></span> <span class="light-bulb" style="color:#2196f3"></span> <span class="light-bulb" style="color:#ff1744"></span> <span class="light-bulb" style="color:#ffeb3b"></span> <span class="light-bulb" style="color:#4caf50"></span> <span class="light-bulb" style="color:#2196f3"></span> <span class="light-bulb" style="color:#ff1744"></span> <span class="light-bulb" style="color:#ffeb3b"></span> <span class="light-bulb" style="color:#4caf50"></span> <span class="light-bulb" style="color:#2196f3"></span>
+   </div>
+  </div>
+  <main class="relative z-20 w-full max-w-md mx-auto p-6 pt-12 text-center">
+   <div class="fade-in">
+    <h1 data-template-id="main-title" class="canva-text stranger-title text-4xl md:text-5xl font-bold mb-1" id="animated-title" style="color: rgb(255, 23, 68); font-weight: 700; font-style: normal; font-size: 29px;">Emiliano things</h1>
+   </div>
+   <div class="fade-in">
+    <p data-template-id="age-text" class="canva-text age-badge text-5xl font-bold my-2" style="color: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 29px;">Capitulo: Cumpleaños Nº8</p>
+   </div>
+   <div class="fade-in">
+    <p data-template-id="subtitle" class="canva-text text-lg mb-6 opacity-90" style="color: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 18px;">Te invito a cruzar al Upside Down para celebrar mi cumpleaños </p>
+   </div>
+   <div class="fade-in">
+    <div data-template-id="details-card" class="canva-card rounded-xl p-5 mb-5 border border-red-900/40" style="background: rgba(20, 0, 0, 0.7);">
+     <div class="flex items-center justify-center gap-2 mb-2">
+      <i data-lucide="calendar" style="width:18px;height:18px;color:#ef9a9a"></i>
+      <p data-template-id="event-date" class="canva-text font-medium" style="color: rgb(255, 255, 255); font-weight: 500; font-style: normal; font-size: 16px;">Sábado 20 de Junio • 4:45 PM</p>
+     </div>
+     <div class="flex items-center justify-center gap-2 mb-2">
+      <i data-lucide="map-pin" style="width:18px;height:18px;color:#ef9a9a"></i>
+      <p data-template-id="event-location" class="canva-text opacity-80" style="color: rgb(255, 205, 210); font-weight: 400; font-style: normal; font-size: 16px;">Salón Infantil de Dinosaurios Dinobrije
+Avenida Águilas esquina Guatemala, Ecatepec de Morelos, Hawkins</p>
+     </div>
+     <div class="flex items-center justify-center gap-2">
+      <i data-lucide="party-popper" style="width:18px;height:18px;color:#ef9a9a"></i>
+      <p data-template-id="event-theme" class="canva-text opacity-80" style="color: rgb(239, 154, 154); font-weight: 400; font-style: normal; font-size: 16px;">Temática: Stranger Things 🔦</p>
+     </div>
+    </div>
+   </div>
+   <div class="fade-in"><button type="button" id="open-map-btn" class="inline-flex items-center justify-center gap-2 w-full py-3 rounded-lg font-bold text-white bg-gradient-to-r from-red-700 to-red-900 hover:from-red-600 hover:to-red-800 transition-all duration-300 mb-5 glow-btn canva-button" data-template-id="map-button" style="background: linear-gradient(0deg, rgb(220, 38, 38), rgb(127, 29, 29));"> <i data-lucide="map" style="width:20px;height:20px;color:#ffcdd2"></i> <span data-template-id="map-button-text" class="canva-text" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Ver ubicación en mapa 📍</span> </button>
+   </div>
+   <form id="rsvp-form" class="space-y-4 mb-5 text-left fade-in">
+    <div>
+     <label data-template-id="label-people" class="canva-text block mb-1 text-sm font-medium" for="num-people" style="color: rgb(255, 205, 210); font-weight: 500; font-style: normal; font-size: 16px;">Número de personas</label> <input id="num-people" type="number" min="1" max="20" value="1" class="w-full rounded-lg px-4 py-2 bg-black/60 border border-red-800/50 text-white focus:outline-none focus:border-red-500">
+    </div>
+    <div>
+     <label data-template-id="label-family" class="canva-text block mb-1 text-sm font-medium" for="family-name" style="color: rgb(255, 205, 210); font-weight: 500; font-style: normal; font-size: 16px;">Apellido de la familia</label> <input id="family-name" type="text" data-template-id="input-family" class="canva-input w-full rounded-lg px-4 py-2 bg-black/60 border border-red-800/50 text-white focus:outline-none focus:border-red-500" placeholder="Ej: García" style="color: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">
+    </div><button data-template-id="confirm-btn" type="submit" class="canva-button glow-btn w-full py-3 rounded-lg font-bold text-lg mt-3" style="background: rgb(183, 28, 28); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 18px;">Confirmo Asistencia 🚲</button>
+   </form><!-- Video animation overlay -->
+   <div id="video-overlay" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center">
+    <div id="video-container" class="relative w-full max-w-sm mx-auto aspect-video bg-black rounded-lg overflow-hidden shadow-2xl">
+     <video id="confirmation-video" class="w-full h-full object-cover" autoplay="" loop="" muted="">
+      <source src="" type="video/mp4">
+     </video>
+    </div>
+   </div><!-- Map modal overlay -->
+   <div id="map-overlay" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="relative w-full max-w-2xl mx-auto bg-black rounded-lg overflow-hidden shadow-2xl">
+     <button type="button" id="close-map-btn" class="absolute top-3 right-3 z-10 bg-red-700 hover:bg-red-600 text-white p-2 rounded-full transition-colors"> <i data-lucide="x" style="width:24px;height:24px"></i> </button> <a id="map-link" href="https://maps.app.goo.gl/daLrt5eSTE7J7YTc7" target="_blank" rel="noopener noreferrer" class="block w-full h-96 bg-red-950/50 rounded flex items-center justify-center text-center p-4 hover:bg-red-900/50 transition-colors">
+      <div><i data-lucide="map" style="width:40px;height:40px;color:#ef9a9a;margin:0 auto mb-2"></i>
+       <p class="text-white font-medium mt-2">Toca para abrir Google Maps</p>
+      </div></a>
+    </div>
+   </div>
+   <p data-template-id="footer-text" class="canva-text text-xs opacity-60 mt-4" style="color: rgb(239, 154, 154); font-weight: 400; font-style: normal; font-size: 16px;">🧇 Habrá waffles, juegos y sorpresas del Mundo del Revés</p>
+  </main>
+  <script src="/_sdk/editing_sdk.js"></script>
+  <script>
+    lucide.createIcons();
+
+    // Animated title letters
+    const titleEl = document.getElementById('animated-title');
+    const titleConfig = document.querySelector('[data-template-id="main-title"]');
+    
+    function animateTitle(text) {
+      titleEl.innerHTML = '';
+      const letters = text.split('');
+      letters.forEach((letter, index) => {
+        const span = document.createElement('span');
+        span.className = 'letter';
+        span.textContent = letter === ' ' ? '\u00A0' : letter;
+        span.style.animationDelay = (index * 0.08) + 's';
+        titleEl.appendChild(span);
+      });
+    }
+
+    // Observe config changes and re-animate when text updates
+    const observer = new MutationObserver(() => {
+      const currentText = titleEl.textContent || titleConfig.textContent || 'Emiliano things';
+      if (currentText && !titleEl.querySelector('.letter')) {
+        animateTitle(currentText);
+      }
+    });
+    
+    observer.observe(titleEl, { childList: true, characterData: true, subtree: true });
+
+    // Initial animation with default or config text
+    setTimeout(() => {
+      const initialText = titleConfig.textContent || 'Emiliano things';
+      animateTitle(initialText);
+    }, 0);
+
+    // Map button handler
+    document.getElementById('open-map-btn').addEventListener('click', function() {
+      document.getElementById('map-overlay').classList.remove('hidden');
+    });
+
+    document.getElementById('close-map-btn').addEventListener('click', function() {
+      document.getElementById('map-overlay').classList.add('hidden');
+    });
+
+    // Close map on overlay click (not on iframe)
+    document.getElementById('map-overlay').addEventListener('click', function(e) {
+      if (e.target === this) {
+        this.classList.add('hidden');
+      }
+    });
+
+    // Floating particles
+    const particlesEl = document.getElementById('particles');
+    for (let i = 0; i < 20; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.bottom = '-10px';
+      p.style.animationDuration = (6 + Math.random() * 8) + 's';
+      p.style.animationDelay = (Math.random() * 10) + 's';
+      p.style.width = (2 + Math.random() * 4) + 'px';
+      p.style.height = p.style.width;
+      particlesEl.appendChild(p);
+    }
+
+    // Lightning generator
+    function createLightning() {
+      const container = document.getElementById('lightning-container');
+      const lightning = document.createElement('div');
+      lightning.className = 'lightning';
+      
+      const startX = Math.random() * window.innerWidth;
+      const height = 200 + Math.random() * 400;
+      
+      lightning.style.left = startX + 'px';
+      lightning.style.top = Math.random() * (window.innerHeight * 0.6) + 'px';
+      lightning.style.height = height + 'px';
+      lightning.style.animationDuration = (0.3 + Math.random() * 0.2) + 's';
+      
+      container.appendChild(lightning);
+      
+      setTimeout(() => lightning.remove(), 500);
+    }
+
+    // Random lightning strikes
+    function randomLightning() {
+      const delay = 1000 + Math.random() * 2000;
+      setTimeout(() => {
+        if (Math.random() > 0.2) {
+          createLightning();
+          if (Math.random() > 0.4) {
+            setTimeout(() => createLightning(), 100);
+          }
+          if (Math.random() > 0.6) {
+            setTimeout(() => createLightning(), 200);
+          }
+        }
+        randomLightning();
+      }, delay);
+    }
+
+    randomLightning();
+
+    // RSVP form
+    document.getElementById('rsvp-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const people = document.getElementById('num-people').value;
+      const family = document.getElementById('family-name').value.trim();
+      if (!family) { document.getElementById('family-name').focus(); return; }
+      
+      // Show video overlay
+      const overlay = document.getElementById('video-overlay');
+      overlay.classList.remove('hidden');
+      
+      // After 3 seconds, open WhatsApp and hide overlay
+      setTimeout(() => {
+        const msg = `🎂 Confirmo asistencia al cumple! Somos ${people} persona${people > 1 ? 's' : ''}, familia ${family} 🎉`;
+        const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+        window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        overlay.classList.add('hidden');
+      }, 3000);
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a00a03793e61b9c2',t:'MTc3OTYwMTcyOQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+</body></html>
